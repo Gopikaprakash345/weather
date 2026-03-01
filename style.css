@@ -1,0 +1,135 @@
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+body.dark-mode{
+    background: linear-gradient(135deg,#0f0c29,#302b63,#24243e);
+}
+
+.container{
+    width:100%;
+    max-width:420px;
+    text-align:center;
+}
+
+.searchBox{
+    display:flex;
+    gap:10px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding:12px;
+    border-radius:30px;
+    margin-bottom:20px;
+}
+
+.search-bar{
+    flex:1;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:white;
+    font-size:1rem;
+}
+
+button{
+    border:none;
+    background:rgba(255,255,255,0.15);
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.weatherCard{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    border-radius:25px;
+    padding:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.4);
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+.city{
+    font-size:1.8rem;
+    margin-bottom:15px;
+}
+
+.tempRow{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+}
+
+.temp{
+    font-size:3.2rem;
+    font-weight:bold;
+}
+
+.weatherIcon{
+    width:90px;
+}
+
+.details{
+    margin-top:15px;
+    font-size:1.1rem;
+    opacity:0.9;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+#toggle{
+    position:fixed;
+    top:20px;
+    right:20px;
+}
+
+.switch{
+    position:relative;
+    display:inline-block;
+    width:60px;
+    height:34px;
+}
+
+.switch input{
+    display:none;
+}
+
+.slider{
+    position:absolute;
+    inset:0;
+    background:#ccc;
+    border-radius:34px;
+}
+
+.slider::before{
+    content:"";
+    position:absolute;
+    height:26px;
+    width:26px;
+    left:4px;
+    bottom:4px;
+    background:white;
+    border-radius:50%;
+    transition:0.4s;
+}
+
+input:checked + .slider::before{
+    transform:translateX(26px);
+}
